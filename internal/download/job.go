@@ -6,7 +6,6 @@ import (
 	"strconv"
 	"strings"
 	"sync"
-	"time"
 
 	"github.com/buzhiyun/go-utils/log"
 	"github.com/buzhiyun/oss-download/internal/http"
@@ -23,7 +22,7 @@ type job struct {
 
 var (
 	downloadChan chan job
-	wg           *sync.WaitGroup
+	wg           sync.WaitGroup
 )
 
 // 读取含有url 的文件内容
@@ -123,7 +122,7 @@ func StartDownload(dir string, ext string) {
 
 	// 启动下载协程
 	for i := 0; i < option.Opt.ThreadNum; i++ {
-		go download(bar)
+		go download(bar, i)
 	}
 
 	// 启用进度条
@@ -138,20 +137,24 @@ func StartDownload(dir string, ext string) {
 
 }
 
-func download(bar *uiprogress.Bar) {
-	defer bar.Incr()
+func download(bar *uiprogress.Bar, i int) {
 	wg.Add(1)
-	defer wg.Done()
 
+	log.Debugf("[download] downloadThread-%v 启动下载任务", i)
 	for {
 		select {
-		case job := <-downloadChan:
-			err := http.SaveFile(job.downloadUrl, job.downloadDir, job.fileName)
-			if err != nil {
-				log.Error(err)
+		case job, ok := <-downloadChan:
+			if !ok {
+				wg.Done()
+				log.Debugf("[download] downloadThread-%v 下载文件任务完成", i)
+				return
 			}
-		default:
-			time.Sleep(time.Millisecond * 100)
+
+			err := http.SaveFile(job.downloadUrl, job.downloadDir, job.fileName)
+			bar.Incr()
+			if err != nil {
+				continue
+			}
 		}
 	}
 

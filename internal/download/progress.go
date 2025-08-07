@@ -12,7 +12,7 @@ func NewProgressBar(total int, name ...string) *uiprogress.Bar {
 	bar.Set(0)
 	if len(name) > 0 {
 		bar.PrependFunc(func(b *uiprogress.Bar) string {
-			return strutil.Resize(fmt.Sprintf("%s (%d/%d)", name[0], b.Current(), total)+": ", 18)
+			return strutil.Resize(fmt.Sprintf("%s (%d/%d)", name[0], b.Current(), total)+": ", 35)
 		})
 		bar.Width = 50
 	}
