@@ -1,7 +1,7 @@
-PKG := github.com/docker/compose/v2
+PKG := github.com/buzhiyun/oss-download
 VERSION ?= $(shell git describe --match 'v[0-9]*' --dirty='.m' --always --tags)
 
-GO_LDFLAGS ?= -w -X ${PKG}/internal.Version=${VERSION}
+GO_LDFLAGS ?= -s -w -X ${PKG}/internal.Version=${VERSION}
 GO_BUILDTAGS ?= e2e
 DRIVE_PREFIX?=
 ifeq ($(OS),Windows_NT)
