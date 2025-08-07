@@ -26,4 +26,4 @@ Usage of ./bin/build/oss-download:
 
 ### todo
 - [ ] 增加根据oss文件key直接下载的功能
-- [ ] 增加其他文件格式的支持
+- [ ] 增加其他列表文件格式的支持
