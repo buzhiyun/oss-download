@@ -12,7 +12,7 @@ import (
 
 func main() {
 	debug := flag.Bool("debug", false, "debug 日志")
-	dir := flag.String("dir", ".", "下载文件存放的目录")
+	dir := flag.String("d", ".", "下载文件存放的目录")
 	ext := flag.String("ext", "txt", "下载的文件后缀")
 	version := flag.Bool("version", false, "显示版本信息")
 
